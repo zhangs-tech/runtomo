@@ -13,7 +13,7 @@ class PostgresPityRepository(private val jdbcClient: JdbcClient) : PityRepositor
             .param("bannerCode", bannerCode)
             .query(Int::class.java)
             .optional()
-            .orElse(0)
+            .orElse(null) ?: 0 // orElse still gives Int?
 
     override fun save(userId: UUID, bannerCode: String, pullsSinceEpic: Int) {
         jdbcClient

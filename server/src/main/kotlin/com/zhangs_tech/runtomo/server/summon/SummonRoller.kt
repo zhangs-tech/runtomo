@@ -12,9 +12,9 @@ data class WeightedSpecies(val species: Species, val weight: Int)
 class SummonRoller(private val random: RandomGenerator = SecureRandom()) {
     fun roll(pool: List<WeightedSpecies>): Species {
         var remaining = random.nextInt(pool.sumOf { it.weight })
-        for (entry in pool) {
-            if (remaining < entry.weight) return entry.species
-            remaining -= entry.weight
+        for ((species, weight) in pool) {
+            if (remaining < weight) return species
+            remaining -= weight
         }
         error("The roll is always below the total weight")
     }

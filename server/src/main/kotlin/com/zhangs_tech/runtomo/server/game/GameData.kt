@@ -10,9 +10,9 @@ data class GameData(
 ) {
     init {
         for (banner in banners) {
-            for (entry in banner.species) {
-                require(findSpecies(entry.code) != null) { "Banner ${banner.code} has unknown species ${entry.code}" }
-                require(entry.weight > 0) { "Banner ${banner.code} has a weight of 0 or less for ${entry.code}" }
+            for ((code, weight) in banner.species) {
+                require(findSpecies(code) != null) { "Banner ${banner.code} has unknown species $code" }
+                require(weight > 0) { "Banner ${banner.code} has a weight of 0 or less for $code" }
             }
         }
     }

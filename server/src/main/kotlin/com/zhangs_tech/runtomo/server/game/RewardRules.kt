@@ -14,10 +14,10 @@ class RewardRules(gameData: GameData) {
     fun coinsFor(distanceM: Int): Int {
         var coinMeters = 0L
         var tierStartM = 0
-        for (tier in tunables.coinTiers) {
-            val metersInTier = (min(distanceM, tier.upToM) - tierStartM).coerceAtLeast(0)
-            coinMeters += metersInTier.toLong() * tier.coinsPerKm
-            tierStartM = tier.upToM
+        for ((upToM, coinsPerKm) in tunables.coinTiers) {
+            val metersInTier = (min(distanceM, upToM) - tierStartM).coerceAtLeast(0)
+            coinMeters += metersInTier.toLong() * coinsPerKm
+            tierStartM = upToM
         }
         return (coinMeters / 1000).toInt()
     }
